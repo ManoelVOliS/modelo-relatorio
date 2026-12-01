@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODELO · eVOLUTA — Relatório 10/2026 · MODELO</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter','Segoe UI',sans-serif;background:#070e24;color:#F7FAFC}
+  .ev-page{max-width:1280px;margin:0 auto;padding:24px 16px 64px;display:flex;flex-direction:column;gap:24px}
+  .ev-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .ev-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .ev-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  @media(max-width:900px){.ev-grid-4,.ev-grid-3{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.ev-grid-4,.ev-grid-3,.ev-grid-2{grid-template-columns:1fr}}
+  .ev-card{background:#111A3A;border-radius:16px;padding:24px;border:1px solid #1A2342}
+  .ev-title{font-size:1rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#A0AEC0;margin-bottom:16px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #1A2342;padding-bottom:10px}
+  .ev-label{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#A0AEC0;margin-bottom:4px}
+  .ev-big{font-size:1.8rem;font-weight:900;line-height:1.1}
+  .ev-sub{font-size:.78rem;font-weight:600;margin-top:4px}
+  .ev-stat{background:#0A1128;border-radius:12px;padding:16px;border:1px solid #1A2342}
+  .ev-prose{font-size:.85rem;line-height:1.7;color:#A0AEC0}
+  .ev-prose p{margin-bottom:8px}
+  .ev-prose strong{color:#F7FAFC}
+  .ev-prose ul{margin:6px 0 8px 18px}
+  .ev-prose li{margin-bottom:4px}
+  .ev-table-wrap{overflow-x:auto}
+  .ev-table{width:100%;border-collapse:collapse;font-size:.82rem}
+  .ev-table thead tr{background:#0A1128}
+  .ev-table th{padding:8px 12px;text-align:right;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#A0AEC0;font-weight:700;white-space:nowrap}
+  .ev-table th:first-child,.ev-table th:nth-child(2){text-align:left}
+  .ev-table td{padding:8px 12px;border-bottom:1px solid #1A2342;white-space:nowrap;text-align:right}
+  .ev-table td:first-child,.ev-table td:nth-child(2){text-align:left}
+  .ev-table tbody tr:last-child td{border-bottom:none}
+  .ev-badge{display:inline-block;padding:3px 10px;border-radius:9999px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
+  .ev-chart{position:relative;width:100%;height:240px}
+  .ev-header{background:linear-gradient(135deg,#0A1128 0%,#140826 60%,#1e0d3d 100%);border-radius:20px;padding:40px 36px;border:1px solid #1A2342;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px}
+  .gradient-text{background:linear-gradient(90deg,#7B2CBF,#F15BB5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .ev-kpi-pill{background:rgba(123,44,191,.15);border:1px solid rgba(123,44,191,.4);border-radius:12px;padding:12px 20px;text-align:right}
+  .ev-checklist{display:flex;flex-direction:column;gap:8px}
+</style>
+</head>
+<body>
+<div class="ev-page">
+  <div style="background:#2a1a05;border:1px solid #F58216;color:#fbbf24;border-radius:12px;padding:12px 18px;font-size:.85rem;font-weight:600">MODELO DE RELATÓRIO · todos os nomes, valores e textos são fictícios</div>
+
+  <!-- HEADER -->
+  <header class="ev-header">
+    <div>
+      <p class="ev-label" style="color:#7B2CBF;margin-bottom:6px">eVOLUTA · Business Intelligence</p>
+      <h1 style="font-size:2rem;font-weight:900;letter-spacing:-.02em;line-height:1.1">Relatório de<br><span class="gradient-text">Inteligência de Negócio</span></h1>
+      <p style="margin-top:10px;color:#A0AEC0;font-size:.9rem">Referência: <strong style="color:#F7FAFC">10/2026 · MODELO</strong></p>
+    </div>
+    <div class="ev-kpi-pill">
+      <p class="ev-label">Faturamento do Período</p>
+      <p style="font-size:1.8rem;font-weight:900;color:#F7FAFC">R$ 44.217,00</p>
+      <p class="ev-sub" style="color:#68d391">↑ 7.5% vs mês anterior</p>
+    </div>
+  </header>
+
+  <!-- MINDSET -->
+  <section class="ev-card" style="border-left:4px solid #7B2CBF;background:linear-gradient(135deg,#111A3A,#1a0d35)">
+    <h2 class="ev-title"><span class="ev-badge" style="background:#7B2CBF;color:#fff">01</span> Mentalidade Executiva: Margem Bruta em Foco</h2>
+    <div class="ev-prose" style="color:#cbd5e1"><p>Texto de exemplo gerado por IA. Aqui entra uma frase de impacto e a leitura da margem bruta do período, com base apenas nos números recebidos: faturamento de R$ 44.217,00 e comissões de R$ 11.205,95.</p></div>
+  </section>
+
+  <!-- KPIs FINANCEIROS -->
+  <div class="ev-grid-3">
+    <div class="ev-stat" style="border-top:3px solid #7B2CBF">
+      <p class="ev-label">Faturamento</p>
+      <p class="ev-big" style="color:#7B2CBF">R$ 44.217,00</p>
+      <p class="ev-sub" style="color:#A0AEC0">↑ 22% vs ano ant.</p>
+    </div>
+    <div class="ev-stat" style="border-top:3px solid #fc8181">
+      <p class="ev-label">Despesas</p><p class="ev-big" style="color:#fc8181">R$ 9.200,00</p>
+      <p class="ev-sub" style="color:#A0AEC0">Saídas do período</p>
+    </div>
+    <div class="ev-stat" style="border-top:3px solid #F58216">
+      <p class="ev-label">Comissões</p><p class="ev-big" style="color:#F58216">R$ 11.205,95</p>
+      <p class="ev-sub" style="color:#A0AEC0">Pagas à equipe</p>
+    </div>
+  </div>
+
+  <!-- TICKET MÉDIO — com gráfico -->
+  <section class="ev-card" style="border-top:4px solid #38bdf8">
+    <h2 class="ev-title"><span style="color:#38bdf8">●</span> Ticket Médio por Profissional</h2>
+    <div class="ev-grid-3" style="margin-bottom:20px">
+      <div class="ev-stat">
+        <p class="ev-label">Ticket Médio Geral</p>
+        <p class="ev-big" style="color:#38bdf8">R$ 76,37</p>
+        <p class="ev-sub" style="color:#A0AEC0">média da operação</p>
+      </div>
+      <div class="ev-stat">
+        <p class="ev-label">Maior Ticket</p>
+        <p class="ev-big" style="color:#68d391">R$ 85,14</p>
+        <p class="ev-sub" style="color:#A0AEC0">Carlos</p>
+      </div>
+      <div class="ev-stat">
+        <p class="ev-label">Menor Ticket</p>
+        <p class="ev-big" style="color:#fc8181">R$ 67,53</p>
+        <p class="ev-sub" style="color:#A0AEC0">potencial de upsell</p>
+      </div>
+    </div>
+    <div class="ev-chart"><canvas id="ticketChart"></canvas></div>
+  </section>
+
+  <!-- SERVIÇOS — sem limite -->
+  <section class="ev-card" style="border-top:4px solid #7B2CBF">
+    <h2 class="ev-title"><span style="color:#7B2CBF">●</span> Serviços</h2>
+    <div class="ev-grid-3" style="margin-bottom:20px">
+      <div class="ev-stat"><p class="ev-label">Receita</p><p class="ev-big" style="color:#7B2CBF">R$ 25.320,00</p><p class="ev-sub" style="color:#A0AEC0">57.3% do fat.</p></div>
+      <div class="ev-stat"><p class="ev-label">Quantidade</p><p class="ev-big" style="color:#7B2CBF">688</p><p class="ev-sub" style="color:#A0AEC0">578 avulsos + 110 por assinatura</p></div>
+      <div class="ev-stat"><p class="ev-label">Ticket Médio</p><p class="ev-big" style="color:#7B2CBF">R$ 43,81</p><p class="ev-sub" style="color:#A0AEC0">por atendimento avulso</p></div>
+    </div>
+    <div class="ev-grid-2" style="gap:20px"><div class="ev-chart" style="height:240px"><canvas id="svcChart"></canvas></div><div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>#</th><th>Serviço</th><th>Qtd</th><th>Total</th></tr></thead><tbody><tr><td style="color:#7B2CBF;font-weight:700">#1</td><td style="color:#F7FAFC">Corte</td><td style="text-align:right;color:#A0AEC0">274 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 9.180,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#2</td><td style="color:#F7FAFC">Barba</td><td style="text-align:right;color:#A0AEC0">176 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 4.760,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#3</td><td style="color:#F7FAFC">Corte e Barba</td><td style="text-align:right;color:#A0AEC0">118 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 8.260,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#4</td><td style="color:#F7FAFC">Sobrancelha</td><td style="text-align:right;color:#A0AEC0">72 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 1.440,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#5</td><td style="color:#F7FAFC">Hidratação</td><td style="text-align:right;color:#A0AEC0">24 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 960,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#6</td><td style="color:#F7FAFC">Pigmentação</td><td style="text-align:right;color:#A0AEC0">12 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 720,00</td></tr><tr><td style="color:#7B2CBF;font-weight:700">#7</td><td style="color:#F7FAFC">Lavagem</td><td style="text-align:right;color:#A0AEC0">12 un</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 0,00</td></tr></tbody></table></div></div>
+  </section>
+
+  <!-- PRODUTOS — sem limite -->
+  <section class="ev-card" style="border-top:4px solid #F15BB5">
+    <h2 class="ev-title"><span style="color:#F15BB5">●</span> Produtos</h2>
+    <div class="ev-grid-3" style="margin-bottom:20px">
+      <div class="ev-stat"><p class="ev-label">Receita</p><p class="ev-big" style="color:#F15BB5">R$ 6.697,00</p><p class="ev-sub" style="color:#A0AEC0">15.1% do fat.</p></div>
+      <div class="ev-stat"><p class="ev-label">Quantidade</p><p class="ev-big" style="color:#F15BB5">181</p><p class="ev-sub" style="color:#A0AEC0">itens</p></div>
+      <div class="ev-stat"><p class="ev-label">Ticket Médio</p><p class="ev-big" style="color:#F15BB5">R$ 37,00</p><p class="ev-sub" style="color:#A0AEC0">por item</p></div>
+    </div>
+    <div class="ev-grid-2" style="gap:20px"><div class="ev-chart" style="height:240px"><canvas id="prdChart"></canvas></div><div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>#</th><th>Produto</th><th>Qtd</th><th>Total</th></tr></thead><tbody><tr><td style="color:#F15BB5;font-weight:700">#1</td><td style="color:#F7FAFC">Pomada Modeladora</td><td style="text-align:right;color:#A0AEC0">71 un</td><td style="text-align:right;color:#F15BB5;font-weight:700">R$ 2.485,00</td></tr><tr><td style="color:#F15BB5;font-weight:700">#2</td><td style="color:#F7FAFC">Óleo para Barba</td><td style="text-align:right;color:#A0AEC0">46 un</td><td style="text-align:right;color:#F15BB5;font-weight:700">R$ 1.932,00</td></tr><tr><td style="color:#F15BB5;font-weight:700">#3</td><td style="color:#F7FAFC">Shampoo Anticaspa</td><td style="text-align:right;color:#A0AEC0">30 un</td><td style="text-align:right;color:#F15BB5;font-weight:700">R$ 1.140,00</td></tr><tr><td style="color:#F15BB5;font-weight:700">#4</td><td style="color:#F7FAFC">Cera Capilar</td><td style="text-align:right;color:#A0AEC0">22 un</td><td style="text-align:right;color:#F15BB5;font-weight:700">R$ 660,00</td></tr><tr><td style="color:#F15BB5;font-weight:700">#5</td><td style="color:#F7FAFC">Balm Pós-Barba</td><td style="text-align:right;color:#A0AEC0">12 un</td><td style="text-align:right;color:#F15BB5;font-weight:700">R$ 480,00</td></tr></tbody></table></div></div>
+  </section>
+
+  <!-- PACOTES (opcional) -->
+  
+
+  <!-- ASSINATURAS (opcional) -->
+  
+<section class="ev-card" style="border-top:4px solid #38bdf8">
+  <h2 class="ev-title"><span style="color:#38bdf8">●</span> Assinaturas</h2>
+  <div class="ev-grid-4" style="margin-bottom:20px">
+    <div class="ev-stat"><p class="ev-label">Receita Bruta</p><p class="ev-big" style="color:#38bdf8">R$ 12.200,00</p></div>
+    <div class="ev-stat"><p class="ev-label">Receita Líquida</p><p class="ev-big" style="color:#38bdf8">R$ 11.100,00</p></div>
+    <div class="ev-stat"><p class="ev-label">Pagamentos no Mês</p><p class="ev-big" style="color:#38bdf8">82</p></div>
+    <div class="ev-stat"><p class="ev-label">Assinantes Ativos</p><p class="ev-big" style="color:#38bdf8">82</p></div>
+  </div>
+  <p class="ev-sub" style="color:#A0AEC0;margin-bottom:16px">27.6% do faturamento do período</p>
+  
+  <div class="ev-grid-2" style="gap:20px">
+    <div class="ev-chart" style="height:clamp(220px, 30vw, 260px);position:relative"><canvas id="planosChart"></canvas></div>
+    <div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>#</th><th>Plano</th><th>Assinantes</th><th>Faturamento</th><th>% Fat.</th></tr></thead><tbody><tr><td style="color:#38bdf8;font-weight:700">#1</td><td style="color:#F7FAFC">Plano Corte Ilimitado</td><td style="text-align:right;color:#A0AEC0">52</td><td style="text-align:right;color:#38bdf8;font-weight:700">R$ 6.240,00</td><td style="text-align:right;color:#A0AEC0">51.1%</td></tr><tr><td style="color:#38bdf8;font-weight:700">#2</td><td style="color:#F7FAFC">Plano Corte + Barba</td><td style="text-align:right;color:#A0AEC0">30</td><td style="text-align:right;color:#38bdf8;font-weight:700">R$ 5.960,00</td><td style="text-align:right;color:#A0AEC0">48.9%</td></tr></tbody></table></div>
+  </div>
+  
+  <div class="ev-stat" style="margin-top:20px;border-top:3px solid #38bdf8">
+    <p class="ev-label" style="color:#38bdf8">Uso do plano no período</p>
+    <p class="ev-big" style="color:#38bdf8;font-size:1.3rem">110 atendimentos <span style="font-size:.8rem;color:#A0AEC0;font-weight:600">(sem receita própria, já cobertos pela mensalidade)</span></p>
+    <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+      <p style="font-size:.78rem;color:#A0AEC0">Corte — <span style="color:#F7FAFC;font-weight:600">70 un</span></p><p style="font-size:.78rem;color:#A0AEC0">Barba — <span style="color:#F7FAFC;font-weight:600">40 un</span></p>
+    </div>
+  </div>
+</section>
+
+  <!-- FIDELIZAÇÃO — com gráfico donut -->
+  <section class="ev-card" style="border-top:4px solid #F15BB5">
+    <h2 class="ev-title"><span style="color:#F15BB5">●</span> Fidelização de Clientes</h2>
+    <div class="ev-grid-2" style="gap:24px;align-items:center">
+      <div>
+        <div class="ev-grid-2" style="gap:12px;margin-bottom:16px">
+          <div class="ev-stat" style="border-top:3px solid #38bdf8"><p class="ev-label">Base Total</p><p class="ev-big" style="color:#38bdf8">565</p><p class="ev-sub" style="color:#A0AEC0">clientes</p></div>
+          <div class="ev-stat" style="border-top:3px solid #68d391"><p class="ev-label">Novos</p><p class="ev-big" style="color:#68d391">74</p><p class="ev-sub" style="color:#A0AEC0">no período</p></div>
+          <div class="ev-stat" style="border-top:3px solid #7B2CBF"><p class="ev-label">Retornantes</p><p class="ev-big" style="color:#7B2CBF">380</p><p class="ev-sub" style="color:#A0AEC0">clientes fiéis</p></div>
+          <div class="ev-stat" style="border-top:3px solid #F15BB5"><p class="ev-label">Taxa de Retorno</p><p class="ev-big" style="color:#F15BB5">67%</p><p class="ev-sub" style="color:#A0AEC0">fidelidade</p></div>
+        </div>
+        <div class="ev-prose"><p>Texto de exemplo: proporção de clientes novos e retornantes, e se a base está sendo retida.</p></div>
+      </div>
+      <div class="ev-chart" style="height:260px"><canvas id="clientesChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- PERFORMANCE EQUIPE -->
+  <section class="ev-card" style="border-top:4px solid #F58216">
+    <h2 class="ev-title"><span style="color:#F58216">●</span> Desempenho da Equipe e Produtos Populares</h2>
+    <div class="ev-chart" style="margin-bottom:20px"><canvas id="rankingChart"></canvas></div>
+    <div class="ev-table-wrap"><table class="ev-table"><thead><tr><th>#</th><th>Profissional</th><th>Faturamento</th><th>Atend.</th><th>Ticket Médio</th><th>Serviços</th><th>Produtos</th></tr></thead><tbody><tr><td style="color:#F58216;font-weight:700">#1</td><td style="color:#F7FAFC;font-weight:600">Carlos Exemplo</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 13.622,00</td><td style="text-align:right;color:#A0AEC0">285</td><td style="text-align:right;color:#A0AEC0">R$ 85,14</td><td style="text-align:right;color:#7B2CBF">R$ 7.590,00</td><td style="text-align:right;color:#F15BB5">R$ 2.372,00</td></tr><tr><td style="color:#F58216;font-weight:700">#2</td><td style="color:#F7FAFC;font-weight:600">Bruno Modelo</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 11.208,00</td><td style="text-align:right;color:#A0AEC0">222</td><td style="text-align:right;color:#A0AEC0">R$ 80,06</td><td style="text-align:right;color:#7B2CBF">R$ 6.380,00</td><td style="text-align:right;color:#F15BB5">R$ 1.778,00</td></tr><tr><td style="color:#F58216;font-weight:700">#3</td><td style="color:#F7FAFC;font-weight:600">Diego Teste</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 9.036,00</td><td style="text-align:right;color:#A0AEC0">175</td><td style="text-align:right;color:#A0AEC0">R$ 76,58</td><td style="text-align:right;color:#7B2CBF">R$ 5.300,00</td><td style="text-align:right;color:#F15BB5">R$ 1.296,00</td></tr><tr><td style="color:#F58216;font-weight:700">#4</td><td style="color:#F7FAFC;font-weight:600">Rafael Fictício</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 6.164,00</td><td style="text-align:right;color:#A0AEC0">112</td><td style="text-align:right;color:#A0AEC0">R$ 72,52</td><td style="text-align:right;color:#7B2CBF">R$ 3.490,00</td><td style="text-align:right;color:#F15BB5">R$ 844,00</td></tr><tr><td style="color:#F58216;font-weight:700">#5</td><td style="color:#F7FAFC;font-weight:600">Lucas Demo</td><td style="text-align:right;color:#7B2CBF;font-weight:700">R$ 4.187,00</td><td style="text-align:right;color:#A0AEC0">75</td><td style="text-align:right;color:#A0AEC0">R$ 67,53</td><td style="text-align:right;color:#7B2CBF">R$ 2.560,00</td><td style="text-align:right;color:#F15BB5">R$ 407,00</td></tr></tbody></table></div>
+  </section>
+
+  <!-- DRE -->
+  <section class="ev-card" style="border-top:4px solid #A0AEC0">
+    <h2 class="ev-title"><span style="color:#A0AEC0">●</span> Análise de Lucratividade: DRE Simplificado</h2>
+    <div class="ev-grid-2" style="gap:24px">
+      <div>
+        <table class="ev-table">
+          <tbody>
+            <tr><td style="color:#A0AEC0">Faturamento Bruto</td><td style="color:#F7FAFC;font-weight:700">R$ 44.217,00</td></tr>
+            <tr><td style="color:#A0AEC0;padding-left:16px">└ Serviços</td><td style="color:#7B2CBF">R$ 25.320,00</td></tr>
+            <tr><td style="color:#A0AEC0;padding-left:16px">└ Produtos</td><td style="color:#F15BB5">R$ 6.697,00</td></tr>
+            
+            <tr><td style="color:#A0AEC0;padding-left:16px">└ Assinaturas</td><td style="color:#38bdf8">R$ 12.200,00</td></tr>
+            <tr style="border-top:1px solid #1A2342"><td style="color:#fc8181">(-) Despesas</td><td style="color:#fc8181">- R$ 9.200,00</td></tr>
+            <tr><td style="color:#F58216">(-) Comissões</td><td style="color:#F58216">- R$ 11.205,95</td></tr>
+          </tbody>
+        </table>
+        <div class="ev-prose" style="margin-top:12px"><p>Texto de exemplo: faturamento contra saídas e comissões, e a leitura do lucro real.</p></div>
+      </div>
+      <div class="ev-chart"><canvas id="dreChart"></canvas></div>
+    </div>
+  </section>
+
+  <!-- ESTOQUE — checklist de negativados -->
+  <section class="ev-card" style="border-top:4px solid #F58216">
+    <h2 class="ev-title"><span style="color:#F58216">●</span> Gestão de Estoque e Impacto de Ruptura</h2>
+    <div class="ev-grid-2" style="gap:24px">
+      <div>
+        <div class="ev-stat" style="border:1px solid rgba(245,130,22,.3);margin-bottom:16px"><p class="ev-label">Valor Patrimonial</p><p class="ev-big" style="color:#F58216">R$ 8.650,00</p></div>
+        <div class="ev-prose" style="margin-bottom:16px"><p>Texto de exemplo: valor imobilizado e o impacto da falta dos itens negativados.</p></div>
+      </div>
+      <div>
+        <p class="ev-label" style="margin-bottom:10px;color:#F58216">Ajuste de Estoque — Itens Negativados</p>
+        <div class="ev-checklist">
+<label style="display:flex;align-items:center;gap:10px;background:#0A1128;border:1px solid #F58216;border-radius:8px;padding:10px 14px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#1a0e00'" onmouseout="this.style.background='#0A1128'">
+  <span style="width:18px;height:18px;border:2px solid #F58216;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center">
+    <svg width="10" height="10" style="display:none"></svg>
+  </span>
+  <span style="color:#fca5a5;font-weight:600;font-size:.85rem">Pomada Modeladora</span>
+  <span style="margin-left:auto;font-size:.7rem;color:#F58216;font-weight:700;white-space:nowrap">⚠ NEGATIVADO</span>
+</label>
+<label style="display:flex;align-items:center;gap:10px;background:#0A1128;border:1px solid #F58216;border-radius:8px;padding:10px 14px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#1a0e00'" onmouseout="this.style.background='#0A1128'">
+  <span style="width:18px;height:18px;border:2px solid #F58216;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center">
+    <svg width="10" height="10" style="display:none"></svg>
+  </span>
+  <span style="color:#fca5a5;font-weight:600;font-size:.85rem">Óleo para Barba</span>
+  <span style="margin-left:auto;font-size:.7rem;color:#F58216;font-weight:700;white-space:nowrap">⚠ NEGATIVADO</span>
+</label>
+<label style="display:flex;align-items:center;gap:10px;background:#0A1128;border:1px solid #F58216;border-radius:8px;padding:10px 14px;cursor:pointer;transition:background .2s" onmouseover="this.style.background='#1a0e00'" onmouseout="this.style.background='#0A1128'">
+  <span style="width:18px;height:18px;border:2px solid #F58216;border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center">
+    <svg width="10" height="10" style="display:none"></svg>
+  </span>
+  <span style="color:#fca5a5;font-weight:600;font-size:.85rem">Shampoo Anticaspa</span>
+  <span style="margin-left:auto;font-size:.7rem;color:#F58216;font-weight:700;white-space:nowrap">⚠ NEGATIVADO</span>
+</label></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBSERVAÇÕES / FORA DO ESCOPO -->
+  
+<section class="ev-card" style="border-top:4px solid #A0AEC0">
+  <h2 class="ev-title"><span style="color:#A0AEC0">●</span> Observações e Itens Fora do Escopo</h2>
+  <p class="ev-prose" style="margin-bottom:16px">Valores que aparecem no período mas não entram no faturamento normal de serviços e produtos nem no ranking de profissionais. Eles ficam visíveis aqui para revisão caso a caso. Todos os dados deste modelo são fictícios.</p>
+  <div class="ev-grid-2" style="gap:16px">
+    
+<div class="ev-stat" style="border-top:3px solid #A0AEC0">
+  <p class="ev-label" style="color:#A0AEC0">Vendas sem profissional vinculado</p>
+  <p class="ev-big" style="color:#F7FAFC;font-size:1.3rem">R$ 48,00 <span style="font-size:.8rem;color:#A0AEC0;font-weight:600">(3 vendas)</span></p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">Amendoim (balcão) — <span style="color:#F7FAFC;font-weight:600">R$ 15,00</span> <span style="color:#475569">(03/10/2026)</span></p><p style="font-size:.78rem;color:#A0AEC0">Castanha (balcão) — <span style="color:#F7FAFC;font-weight:600">R$ 18,00</span> <span style="color:#475569">(11/10/2026)</span></p><p style="font-size:.78rem;color:#A0AEC0">Água mineral — <span style="color:#F7FAFC;font-weight:600">R$ 15,00</span> <span style="color:#475569">(19/10/2026)</span></p>
+  </div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #68d391">
+  <p class="ev-label" style="color:#68d391">Gorjetas</p>
+  <p class="ev-big" style="color:#68d391;font-size:1.3rem">R$ 86,00 <span style="font-size:.8rem;color:#A0AEC0;font-weight:600">(9)</span></p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px"><p style="font-size:.78rem;color:#A0AEC0">Carlos Exemplo — <span style="color:#F7FAFC;font-weight:600">R$ 36,00</span></p><p style="font-size:.78rem;color:#A0AEC0">Bruno Modelo — <span style="color:#F7FAFC;font-weight:600">R$ 30,00</span></p><p style="font-size:.78rem;color:#A0AEC0">Diego Teste — <span style="color:#F7FAFC;font-weight:600">R$ 20,00</span></p></div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #F15BB5">
+  <p class="ev-label" style="color:#F15BB5">Cortesias</p>
+  <p class="ev-big" style="color:#F15BB5;font-size:1.3rem">3 itemns</p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">Corte — Bruno Modelo <span style="color:#475569">(07/10/2026)</span></p><p style="font-size:.78rem;color:#A0AEC0">Barba — Carlos Exemplo <span style="color:#475569">(14/10/2026)</span></p><p style="font-size:.78rem;color:#A0AEC0">Sobrancelha — Lucas Demo <span style="color:#475569">(22/10/2026)</span></p>
+  </div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #fbbf24">
+  <p class="ev-label" style="color:#fbbf24">Itens não identificados</p>
+  <p class="ev-big" style="color:#fbbf24;font-size:1.3rem">5 itemns</p>
+  <p style="font-size:.72rem;color:#A0AEC0;margin-top:2px">sem descrição de item na origem, apenas registro da venda</p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">Carlos Exemplo — <span style="color:#F7FAFC;font-weight:600">2 vendas</span></p><p style="font-size:.78rem;color:#A0AEC0">Diego Teste — <span style="color:#F7FAFC;font-weight:600">1 venda</span></p><p style="font-size:.78rem;color:#A0AEC0">Rafael Fictício — <span style="color:#F7FAFC;font-weight:600">1 venda</span></p><p style="font-size:.78rem;color:#A0AEC0">Lucas Demo — <span style="color:#F7FAFC;font-weight:600">1 venda</span></p>
+  </div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #60a5fa">
+  <p class="ev-label" style="color:#60a5fa">Assinatura/clube não atribuível por profissional</p>
+  <p class="ev-big" style="color:#60a5fa;font-size:1.3rem">R$ 12.200,00 <span style="font-size:.8rem;color:#A0AEC0;font-weight:600">(total da unidade, já incluído no faturamento geral)</span></p>
+  <p style="font-size:.78rem;color:#A0AEC0;margin-top:6px">faturamento_assinatura = (Ticket médio assinaturas ÷ Valor em assinaturas, subtotal atribuído) × Totalizado assinatura da unidade</p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">Carlos Exemplo — <span style="color:#F7FAFC;font-weight:600">R$ 3.660,00</span> <span style="color:#475569">(30% do subtotal, estimado)</span></p><p style="font-size:.78rem;color:#A0AEC0">Bruno Modelo — <span style="color:#F7FAFC;font-weight:600">R$ 3.050,00</span> <span style="color:#475569">(25% do subtotal, estimado)</span></p><p style="font-size:.78rem;color:#A0AEC0">Diego Teste — <span style="color:#F7FAFC;font-weight:600">R$ 2.440,00</span> <span style="color:#475569">(20% do subtotal, estimado)</span></p><p style="font-size:.78rem;color:#A0AEC0">Rafael Fictício — <span style="color:#F7FAFC;font-weight:600">R$ 1.830,00</span> <span style="color:#475569">(15% do subtotal, estimado)</span></p><p style="font-size:.78rem;color:#A0AEC0">Lucas Demo — <span style="color:#F7FAFC;font-weight:600">R$ 1.220,00</span> <span style="color:#475569">(10% do subtotal, estimado)</span></p>
+  </div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #F58216">
+  <p class="ev-label" style="color:#F58216">Sem comissão configurada</p>
+  <p class="ev-big" style="color:#F58216;font-size:1.3rem">2 itemns</p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">Hidratação</p><p style="font-size:.78rem;color:#A0AEC0">Pigmentação</p>
+  </div>
+</div>
+<div class="ev-stat" style="border-top:3px solid #fc8181">
+  <p class="ev-label" style="color:#fc8181">Itens com valor zerado</p>
+  <p class="ev-big" style="color:#fc8181;font-size:1.3rem">1 item</p>
+  <div style="margin-top:8px;display:flex;flex-direction:column;gap:4px">
+    <p style="font-size:.78rem;color:#A0AEC0">[Serviço] Lavagem — <span style="color:#F7FAFC;font-weight:600">12 un, R$ 0,00</span></p>
+  </div>
+</div>
+  </div>
+</section>
+
+  <!-- PLANO DE AÇÃO -->
+  <section class="ev-card" style="background:linear-gradient(135deg,#0A1128,#140826,#1e0d3d);border-top:4px solid #68d391">
+    <h2 class="ev-title" style="color:#68d391"><span class="ev-badge" style="background:#68d391;color:#0A1128">10</span> Plano de Ação para 30 Dias</h2>
+    <div class="ev-prose" style="color:#cbd5e1"><ul><li>Meta 1 de exemplo, com indicador numérico.</li><li>Meta 2 de exemplo, com indicador numérico.</li><li>Meta 3 de exemplo, com indicador numérico.</li></ul></div>
+    <div style="margin-top:16px;padding:16px;background:#0A1128;border-radius:10px;border:1px solid #1A2342" class="ev-prose"><ul><li>Resumo curto da meta 1</li><li>Resumo curto da meta 2</li><li>Resumo curto da meta 3</li></ul></div>
+  </section>
+
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const opts = { responsive:true, maintainAspectRatio:false };
+  const noLeg = { plugins:{ legend:{ display:false } } };
+  const el = id => document.getElementById(id);
+
+  // Ticket médio por profissional — horizontal bar com linha de média
+  if(el('ticketChart')) new Chart(el('ticketChart').getContext('2d'), {
+    type:'bar',
+    data:{
+      labels:["Carlos","Bruno","Diego","Rafael","Lucas"],
+      datasets:[
+        { label:'Ticket Médio', data:[85.14,80.06,76.58,72.52,67.53],
+          backgroundColor: [85.14,80.06,76.58,72.52,67.53].map(v => v >= 76.37 ? '#38bdf8' : '#475569'),
+          borderRadius:6 },
+        { label:'Média Geral', data:Array(["Carlos","Bruno","Diego","Rafael","Lucas"].length).fill(76.37),
+          type:'line', borderColor:'#F58216', borderDash:[6,3], pointRadius:0, borderWidth:2, fill:false }
+      ]
+    },
+    options:{...opts, indexAxis:'y',
+      plugins:{ legend:{ display:true, position:'top', labels:{ color:'#A0AEC0', usePointStyle:true, boxWidth:8 } },
+        tooltip:{ callbacks:{ label: ctx => 'R$ ' + Number(ctx.raw).toLocaleString('pt-BR',{minimumFractionDigits:2}) } } },
+      scales:{ x:{ ticks:{ callback: v=>'R$ '+v.toLocaleString('pt-BR'), color:'#A0AEC0' }, grid:{color:'rgba(26,35,66,.8)'} },
+               y:{ ticks:{color:'#F7FAFC',font:{weight:'bold'}}, grid:{display:false} } } }
+  });
+
+  // Serviços
+  if(el('svcChart')) new Chart(el('svcChart').getContext('2d'), {
+    type:'bar', data:{ labels:["Corte","Barba","Corte e Barba","Sobrancelha","Hidratação","Pigmentação","Lavagem"], datasets:[{ data:[274,176,118,72,24,12,12], backgroundColor:'#7B2CBF', borderRadius:4 }] },
+    options:{...opts,...noLeg, indexAxis:'y', scales:{x:{ticks:{color:'#A0AEC0'},grid:{color:'rgba(26,35,66,.8)'}},y:{ticks:{color:'#F7FAFC',font:{weight:'bold'}},grid:{display:false}}}}
+  });
+
+  // Produtos
+  if(el('prdChart')) new Chart(el('prdChart').getContext('2d'), {
+    type:'bar', data:{ labels:["Pomada Modeladora","Óleo para Barba","Shampoo Anticaspa","Cera Capilar","Balm Pós-Barba"], datasets:[{ data:[71,46,30,22,12], backgroundColor:'#F15BB5', borderRadius:4 }] },
+    options:{...opts,...noLeg, indexAxis:'y', scales:{x:{ticks:{color:'#A0AEC0'},grid:{color:'rgba(26,35,66,.8)'}},y:{ticks:{color:'#F7FAFC',font:{weight:'bold'}},grid:{display:false}}}}
+  });
+
+  // Clientes — donut
+  if(el('clientesChart') && 565 > 0) new Chart(el('clientesChart').getContext('2d'), {
+    type:'doughnut',
+    data:{
+      labels:['Novos','Retornantes','Demais'],
+      datasets:[{ data:[74, 380, 111],
+        backgroundColor:['#68d391','#7B2CBF','#1A2342'],
+        borderColor:['#111A3A','#111A3A','#111A3A'], borderWidth:2, hoverOffset:6 }]
+    },
+    options:{...opts, cutout:'65%',
+      plugins:{ legend:{ position:'bottom', labels:{ color:'#A0AEC0', usePointStyle:true, padding:16 } } } }
+  });
+
+  // Pacotes — pie (receita por categoria)
+  if(el('pacProporcaoChart')) {
+    const pacPropData = [25320,6697,0];
+    new Chart(el('pacProporcaoChart').getContext('2d'), {
+      type:'doughnut',
+      data:{
+        labels:['Serviços','Produtos','Pacotes'],
+        datasets:[{ data:pacPropData,
+          backgroundColor:['#7B2CBF','#F15BB5','#F58216'],
+          borderColor:['#111A3A','#111A3A','#111A3A'], borderWidth:2, hoverOffset:6 }]
+      },
+      options:{...opts, cutout:'60%',
+        plugins:{ legend:{ position:'bottom', labels:{ color:'#A0AEC0', usePointStyle:true, padding:10, boxWidth:8, font:{size:11} } } } }
+    });
+  }
+
+  // Pacotes — barra com quantidade vendida por item
+  if(el('pacChart')) new Chart(el('pacChart').getContext('2d'), {
+    type:'bar', data:{ labels:[], datasets:[{ data:[], backgroundColor:'#F58216', borderRadius:4 }] },
+    options:{...opts,...noLeg, indexAxis:'y', scales:{x:{ticks:{color:'#A0AEC0',stepSize:1,precision:0},grid:{color:'rgba(26,35,66,.8)'}},y:{ticks:{color:'#F7FAFC',font:{weight:'bold'}},grid:{display:false}}}}
+  });
+
+  // Assinaturas — faturamento por plano
+  if(el('planosChart')) new Chart(el('planosChart').getContext('2d'), {
+    type:'bar',
+    data:{ labels:["Plano Corte Ilimit…","Plano Corte + Barba"], datasets:[{ data:[6240,5960], backgroundColor:'#38bdf8', borderRadius:4 }] },
+    options:{...opts,...noLeg, indexAxis:'y',
+      plugins:{ tooltip:{ callbacks:{ label: ctx => 'R$ ' + Number(ctx.raw).toLocaleString('pt-BR',{minimumFractionDigits:2}) } } },
+      scales:{x:{ticks:{callback:v=>'R$ '+v.toLocaleString('pt-BR'),color:'#A0AEC0'},grid:{color:'rgba(26,35,66,.8)'}},y:{ticks:{color:'#F7FAFC',font:{weight:'bold'}},grid:{display:false}}}}
+  });
+
+  // Ranking equipe — stacked bar
+  if(el('rankingChart')) new Chart(el('rankingChart').getContext('2d'), {
+    type:'bar',
+    data:{ labels:["Carlos","Bruno","Diego","Rafael","Lucas"], datasets:[{label:'Serviços',data:[7590,6380,5300,3490,2560],backgroundColor:'#7B2CBF',borderRadius:4},{label:'Produtos',data:[2372,1778,1296,844,407],backgroundColor:'#F15BB5',borderRadius:4}] },
+    options:{...opts, plugins:{legend:{position:'top',labels:{color:'#A0AEC0',usePointStyle:true,boxWidth:8}}},
+      scales:{x:{stacked:true,ticks:{color:'#F7FAFC'},grid:{display:false}},y:{stacked:true,ticks:{callback:v=>'R$ '+v.toLocaleString('pt-BR'),color:'#A0AEC0'},grid:{color:'rgba(26,35,66,.8)'}}}}
+  });
+
+  // DRE — bar
+  if(el('dreChart')) new Chart(el('dreChart').getContext('2d'), {
+    type:'bar',
+    data:{ labels:['Faturamento','Despesas','Comissões'],
+      datasets:[{data:[44217,9200,11205.95],
+        backgroundColor:['#7B2CBF','#fc8181','#F58216'], borderRadius:6}] },
+    options:{...opts,...noLeg, scales:{x:{ticks:{color:'#F7FAFC'},grid:{display:false}},y:{ticks:{callback:v=>'R$ '+v.toLocaleString('pt-BR'),color:'#A0AEC0'},grid:{color:'rgba(26,35,66,.8)'}}}}
+  });
+});
+</script>
+</body>
+</html>
